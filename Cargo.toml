@@ -1,0 +1,15 @@
+[package]
+name = "openrouter-guard"
+version = "0.1.0"
+edition = "2021"
+description = "OpenRouter identification-and-retry reverse proxy (harness-style FailoverReason classification for OpenCode openrouter-free)"
+license = "MIT"
+
+[dependencies]
+axum = "0.8"
+tokio = { version = "1", features = ["full"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "stream"] }
+serde_json = "1"
+
+[profile.release]
+opt-level = 3
